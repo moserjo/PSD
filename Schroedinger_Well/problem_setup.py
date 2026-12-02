@@ -139,54 +139,5 @@ np.savez_compressed(data_path,
                         potential = V
                     )
 print("saved")
-import matplotlib.pyplot as plt
-plt.figure()
-plt.scatter(train_x[:,0], train_y, label = "train")
-plt.plot(test_x[:,0], test_y, label = "test")
-plt.plot(x, V, label = "V")
-plt.legend()
-
-plt.show()
 
 
-"""
-def training_points(n_coll=28, n_obs=7, noise_sd=0.02, seed=2):
-    #Return collocation nodes, boundary data, and noisy interior observations.
-
-    #Returns
-    #-------
-    #Xc : (n_coll,) collocation nodes where L psi = 0 is enforced
-    #g  : (n_coll,) PDE right-hand side (all zeros here)
-    #Xb : (2 + n_obs,) boundary + observation locations
-    #ub : (2 + n_obs,) corresponding values (noisy for interior obs)
-    
-    rng = np.random.default_rng(seed)
-    a, b = DOMAIN
-
-    Xc = np.linspace(a, b, n_coll)
-    g = np.zeros(n_coll)
-
-    xb0, ub0 = BC[0]
-    xb1, ub1 = BC[1]
-    xo = np.sort(rng.uniform(a + 0.06, b - 0.06, n_obs))
-    yo = u_exact(xo) + rng.normal(0.0, noise_sd, n_obs)
-
-    Xb = np.concatenate([[xb0, xb1], xo])
-    ub = np.concatenate([[ub0, ub1], yo])
-    return Xc, g, Xb, ub
-
-
-if __name__ == "__main__":
-    Xc, g, Xb, ub = training_points()
-    print(f"Analytical coefficients: B={_B:.6f}, C={_C:.6f}, D={_D:.6f}, E={_E:.6f}, F={_F:.6f}")
-    print("\nCollocation nodes Xc:")
-    print(np.round(Xc, 4))
-    print("\nBoundary + observation locations Xb:")
-    print(np.round(Xb, 6))
-    print("\nCorresponding values ub:")
-    print(np.round(ub, 6))
-    xtest = np.array([0.0, 0.35, 0.5, 0.65, 1.0])
-    print("\nExact solution at selected points:")
-    for xi in xtest:
-        print(f"  psi({xi}) = {u_exact(xi):.6f}")
-"""
